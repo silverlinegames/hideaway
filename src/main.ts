@@ -1,4 +1,5 @@
 import './styles.css';
+import './styles-v3.css';
 import {Game} from './game.ts';
 import {onLanguageChange,translate,syncDocumentLanguage} from './i18n.ts';
 
