@@ -10,7 +10,9 @@ Build a disguise with the voxel editor and play hide-and-seek with local bots in
 
 **▶ [Play online](https://homie-wu.github.io/hideaway/)** — no install; desktop Chrome / Edge. Models and settings are saved per site in browser storage.
 
-Built with Three.js and Rapier. Play free practice or local rounds with up to eight characters. Online multiplayer is not included.
+Built with Three.js and Rapier. Play free practice, local rounds with up to eight characters, or **real online rooms** — create a room, share the five-character code, and play hide-and-seek with friends over peer-to-peer WebRTC (PeerJS). No server or account needed.
+
+The scene is lit by a warm golden-hour sky with real-time shadows, ambient occlusion, bloom, and a filmic color grade. Resolution adapts automatically to keep the frame rate smooth on weaker GPUs, and the HUD shows the live FPS.
 
 Switch between English and Chinese in the main menu or pause screen. Your preference is saved in browser storage; the first visit follows your browser language.
 
@@ -39,6 +41,16 @@ Open the address printed in the terminal, usually `http://127.0.0.1:5173`. On Wi
 | Switch between knife and gun | 1 / 2, or mouse wheel |
 | Take a weapon in the preparation room | Aim at a weapon on the rack and left-click |
 | Pause / release the pointer | Esc |
+
+## Online multiplayer
+
+From the main menu choose **Online rooms**.
+
+- **Create a room** to get a five-character code (like `AB3K7`) and share it with friends.
+- Friends choose **Join room**, enter the code, and appear in the lobby.
+- The host starts the round; roles, phases, timers, damage, whistles, and disguise edits stay in sync for everyone.
+
+Connections are direct peer-to-peer WebRTC via the public PeerJS broker; no game server exists, and nothing is stored anywhere. If the host leaves, the room closes. Rooms need a modern browser and an HTTPS or localhost origin (GitHub Pages works).
 
 Hunters spend preparation time in a separate room, where they can change weapons and practice at the range. Scoring begins with the hunt. Hitting a scene object costs the hunter health. Each round ends by revealing hiding spots and scores. Settings let you adjust role preference, player count, timers, prop randomization, graphics, and audio.
 
