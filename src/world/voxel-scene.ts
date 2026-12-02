@@ -41,8 +41,8 @@ export class VoxelScene {
 }
 
 function material(glass:boolean,emissive=false) {
-  const mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:glass?.24:1,metalness:glass?.08:0,transparent:glass,opacity:glass?.3:1,depthWrite:!glass});
-  if(emissive){mat.emissive.set('#ffe8bb');mat.emissiveIntensity=.65;}
+  const mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:glass?.22:.92,metalness:glass?.06:0,transparent:glass,opacity:glass?.3:1,depthWrite:!glass});
+  if(emissive){mat.emissive.set('#ffe8bb');mat.emissiveIntensity=1.9;}
   // A subtle one-voxel grain survives greedy meshing without adding individual cubes.
   if(!glass)mat.onBeforeCompile=shader=>{
     shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 voxelWorld;').replace('#include <begin_vertex>','#include <begin_vertex>\nvoxelWorld = (modelMatrix * vec4(position, 1.0)).xyz;');
