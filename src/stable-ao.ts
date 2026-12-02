@@ -9,6 +9,17 @@ export class StableAOPass extends SSAOPass {
   u.cameraInverseProjectionMatrix.value.copy(camera.projectionMatrixInverse);
   u.cameraNear.value=camera.near;u.cameraFar.value=camera.far;
  }
+ /**
+  * Ambient occlusion is computed at half resolution: the contact darkening is
+  * soft by nature, so a 2× smaller normal/depth buffer halves the pass cost
+  * with no visible loss, while the world image stays at full resolution.
+  */
+ override setSize(width:number,height:number){
+  const w=Math.max(1,Math.floor(width/2)),h=Math.max(1,Math.floor(height/2));
+  super.setSize(w,h);
+  this.ssaoMaterial.uniforms.resolution.value.set(w,h);
+  this.blurMaterial.uniforms.resolution.value.set(w,h);
+ }
  override render(renderer:THREE.WebGLRenderer,write:THREE.WebGLRenderTarget,read:THREE.WebGLRenderTarget){
   this.syncCamera();
   const cameraMask=this.camera.layers.mask;this.camera.layers.disable(2);

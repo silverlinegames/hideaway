@@ -25,6 +25,7 @@ export class Session {
  assignRoles(){this.roles=allocateRoles(this.settings.players,this.settings.hunters,this.settings.role,this.random)}
  start(mode:'practice'|'hunt'){this.round=1;this.elapsed=0;this.winner='';if(mode==='practice')this.roles=['hider'];else this.assignRoles();this.transition(mode==='practice'?'practice':'preparation')}
  transition(phase:Phase){this.phase=phase;this.phaseElapsed=0;this.remaining=phase==='preparation'?this.settings.preparationSeconds:phase==='hunt'?this.settings.huntSeconds:phase==='reveal'?this.revealDuration:Infinity}
- advance(dt:number,aliveHiders:number,aliveHunters:number){this.elapsed+=dt;this.phaseElapsed+=dt;this.remaining=Math.max(0,this.remaining-dt);if(this.phase==='preparation'&&this.remaining<=0)this.transition('hunt');else if(this.phase==='hunt'&&(this.remaining<=0||aliveHiders===0||aliveHunters===0)){this.winner=aliveHiders===0?'猎人获胜':'躲藏者获胜';this.transition('reveal')}else if(this.phase==='reveal'&&this.remaining<=0){this.round++;this.assignRoles();this.transition('preparation')}}
+ /** Online clients advance their clocks for display but never transition phases; the host owns transitions. */
+ advance(dt:number,aliveHiders:number,aliveHunters:number,passive=false){this.elapsed+=dt;this.phaseElapsed+=dt;this.remaining=Math.max(0,this.remaining-dt);if(passive)return;if(this.phase==='preparation'&&this.remaining<=0)this.transition('hunt');else if(this.phase==='hunt'&&(this.remaining<=0||aliveHiders===0||aliveHunters===0)){this.winner=aliveHiders===0?'猎人获胜':'躲藏者获胜';this.transition('reveal')}else if(this.phase==='reveal'&&this.remaining<=0){this.round++;this.assignRoles();this.transition('preparation')}}
  end(){this.transition('sessionEnd')}
 }
