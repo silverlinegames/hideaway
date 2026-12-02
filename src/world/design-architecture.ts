@@ -18,20 +18,20 @@ export function designArchitecture(scene:VoxelScene,group:THREE.Group) {
   };
   const floor=(id:string,rect:Rect,y:number,thickness:number,level:number,outside=false,prep=false)=>{
     const [x,z,w,d]=rect,b=new VoxelBuilder([w,thickness,d]);
-    b.box(0,0,0,w,thickness,d,id==='balcony-floor'?'#b6baa9':outside?'#57734b':'#886748');
+    b.box(0,0,0,w,thickness,d,id==='balcony-floor'?'#c9b184':outside?'#4f9249':'#9b7550');
     const paint=(r:Rect,color:string)=>{const c=clip(r,rect);if(c)b.box(c[0]-x,thickness-1,c[1]-z,c[2],1,c[3],color);};
     if(outside){
       // Paving is painted into the floor; there are no coplanar overlay meshes.
       for(const route of layout.routes.filter(r=>['front','back','west','east'].includes(r.room))){
         for(let i=1;i<route.points.length;i++){
           const a=route.points[i-1],q=route.points[i],s=route.width/2;
-          paint([Math.min(a[0],q[0])-s,Math.min(a[1],q[1])-s,Math.abs(a[0]-q[0])+s*2,Math.abs(a[1]-q[1])+s*2],'#adad98');
+          paint([Math.min(a[0],q[0])-s,Math.min(a[1],q[1])-s,Math.abs(a[0]-q[0])+s*2,Math.abs(a[1]-q[1])+s*2],'#cdbb8d');
         }
       }
     }else{
       for(const room of layout.rooms.filter(r=>r.floor===level&&(prep?r.id==='prep':!['front','back','west','east','prep','balcony'].includes(r.id)))){
         const [rx,rz,rw,rd]=room.bounds;
-        const base=room.id==='bathroom'?'#dde5df':room.id==='kids'?'#273a58':room.id==='prep'?'#63746b':room.id==='kitchen'?'#c5c2a9':room.palette[1];
+        const base=room.id==='bathroom'?'#dde5df':room.id==='kids'?'#273a58':room.id==='prep'?'#6d8074':room.id==='kitchen'?'#c5c2a9':room.palette[1];
         paint(room.bounds,base);
         for(let px=rx;px<rx+rw;px+=32)for(let pz=rz;pz<rz+rd;pz+=32){
           const checker=room.id==='kitchen'?(Math.floor((px-rx)/32)+Math.floor((pz-rz)/32))%2?'#252c2c':'#d7d4bd':tint(base,((px+pz)%96===0?-.045:.015));
@@ -66,7 +66,7 @@ export function designArchitecture(scene:VoxelScene,group:THREE.Group) {
     const origin:Vec3=horizontal?[start,level*128,center-4]:[center-4,level*128,start];
     const b=new VoxelBuilder([w,120,d]);
     // Paint each side with its adjacent room's palette, so shared walls remain a single solid.
-    b.box(0,0,0,w,120,d,'#b8ac91');
+    b.box(0,0,0,w,120,d,'#d4c5a4');
     for(const room of layout.rooms.filter(r=>r.floor===level&&!['prep','front','back','west','east','balcony'].includes(r.id))){
       const [rx,rz,rw,rd]=room.bounds;
       const along=horizontal?rx:rz,extent=horizontal?rw:rd;
@@ -96,7 +96,7 @@ export function designArchitecture(scene:VoxelScene,group:THREE.Group) {
       for(const edge of [a,a+window.width-3,a+window.width/2-1])horizontal?b.box(edge,window.sill,0,edge===a+window.width/2-1?2:3,window.height,8,trim):b.box(0,window.sill,edge,8,window.height,edge===a+window.width/2-1?2:3,trim);
       const size:Vec3=horizontal?[window.width,window.height,1]:[1,window.height,window.width];
       const position:Vec3=horizontal?[start+a,level*128+window.sill,center]:[center,level*128+window.sill,start+a];
-      scene.add({id:`window-glass:${window.id}`,room:designRoom(window.room).name,origin:position,size,kind:'wall'},new VoxelBuilder(size).box(0,0,0,...size,'#7fa8a4').finish(),{glass:true,layer:1});
+      scene.add({id:`window-glass:${window.id}`,room:designRoom(window.room).name,origin:position,size,kind:'wall'},new VoxelBuilder(size).box(0,0,0,...size,'#aad2da').finish(),{glass:true,layer:1});
     }
     scene.add({id:`wall-${level}-${sequence++}`,room:'住宅',origin,size:[w,120,d],kind:'wall'},b.finish(),{layer:1});
   };
@@ -108,45 +108,45 @@ export function designArchitecture(scene:VoxelScene,group:THREE.Group) {
     for(const x of [-148,148])wall('z',x,48,312,level);
   }
   for(let i=0;i<8;i++){
-    solid(`stair-lower-${i}`,[288,-112-(i+1)*16,64,16],0,(i+1)*8,'#aa8458','floor','楼梯间');
-    solid(`stair-upper-${i}`,[368,-240+i*16,64,16],64,(i+1)*8,'#aa8458','floor','楼梯间');
+    solid(`stair-lower-${i}`,[288,-112-(i+1)*16,64,16],0,(i+1)*8,'#b5824e','floor','楼梯间');
+    solid(`stair-upper-${i}`,[368,-240+i*16,64,16],64,(i+1)*8,'#b5824e','floor','楼梯间');
   }
-  solid('stair-turn',layout.stairs.intermediate.rect,56,8,'#aa8458','floor','楼梯间');
+  solid('stair-turn',layout.stairs.intermediate.rect,56,8,'#b5824e','floor','楼梯间');
   // The rails sit in the central gap and outside the 64-wide flights.
   for(let i=0;i<8;i++){
-    solid(`lower-rail-${i}`,[352,-112-(i+1)*16,4,16],(i+1)*8+34,4,'#465d55');
-    solid(`upper-rail-${i}`,[364,-240+i*16,4,16],64+(i+1)*8+34,4,'#465d55');
-    if(i%2===0){solid(`lower-post-${i}`,[352,-112-(i+1)*16,4,4],(i+1)*8,34,'#645d44');solid(`upper-post-${i}`,[364,-240+i*16,4,4],64+(i+1)*8,34,'#645d44');}
+    solid(`lower-rail-${i}`,[352,-112-(i+1)*16,4,16],(i+1)*8+34,4,'#3f6b52');
+    solid(`upper-rail-${i}`,[364,-240+i*16,4,16],64+(i+1)*8+34,4,'#3f6b52');
+    if(i%2===0){solid(`lower-post-${i}`,[352,-112-(i+1)*16,4,4],(i+1)*8,34,'#7a6444');solid(`upper-post-${i}`,[364,-240+i*16,4,4],64+(i+1)*8,34,'#7a6444');}
   }
-  solid('turn-rail',[288,-308,144,4],98,4,'#465d55');
-  for(const x of [288,352,428])solid(`turn-post-${x}`,[x,-308,4,4],64,34,'#645d44');
-  solid('house-roof',layout.boundaries.house,248,8,'#655b49','boundary','屋顶',1,true);
+  solid('turn-rail',[288,-308,144,4],98,4,'#3f6b52');
+  for(const x of [288,352,428])solid(`turn-post-${x}`,[x,-308,4,4],64,34,'#7a6444');
+  solid('house-roof',layout.boundaries.house,248,8,'#8f4a38','boundary','屋顶',1,true);
   // Closed ceiling plus a hollow stepped tile shell: a whole house silhouette,
   // without allocating one enormous filled attic or removing the roof in play.
   const [hx,hz,hw,hd]=layout.boundaries.house;
   const eaves=8,half=hd/2+eaves,tread=16,rise=4,steps=Math.floor(half/tread);
   for(const [edge,rect] of [['north',[hx-eaves,hz-eaves,hw+eaves*2,eaves]],['south',[hx-eaves,hz+hd,hw+eaves*2,eaves]],['west',[hx-eaves,hz,eaves,hd]],['east',[hx+hw,hz,eaves,hd]]] as [string,Rect][])
-    solid(`house-eaves-${edge}`,rect,252,4,'#54483b','boundary','屋顶',1,true);
+    solid(`house-eaves-${edge}`,rect,252,4,'#7a4032','boundary','屋顶',1,true);
   for(let step=0;step<steps;step++){
     const y=256+step*rise,north=hz-eaves+step*tread,south=hz+hd+eaves-(step+1)*tread;
     for(const [side,z] of [['north',north],['south',south]] as const)
-      solid(`roof-tiles-${side}-${step}`,[hx-eaves,z,hw+eaves*2,tread],y,rise,step%3===0?'#8a5746':'#794939','boundary','屋顶',1,true);
+      solid(`roof-tiles-${side}-${step}`,[hx-eaves,z,hw+eaves*2,tread],y,rise,step%3===0?'#b25a41':'#9c4a37','boundary','屋顶',1,true);
     // Narrow gable infill, built separately from the tiles to retain a hollow attic.
-    for(const [side,x] of [['west',hx],['east',hx+hw-4]] as const)
-      solid(`roof-gable-${side}-${step}`,[x,north+tread,4,south-north-tread],256+step*rise,rise,'#c2b494','boundary','屋顶',1,true);
+    for(const [side,gx] of [['west',hx],['east',hx+hw-4]] as const)
+      solid(`roof-gable-${side}-${step}`,[gx,north+tread,4,south-north-tread],256+step*rise,rise,'#e8d9b5','boundary','屋顶',1,true);
   }
-  solid('roof-ridge',[hx-eaves,hz+hd/2-(half-steps*tread),hw+eaves*2,(half-steps*tread)*2],256+steps*rise,6,'#5e3a31','boundary','屋顶',1,true);
-  solid('balcony-front',[152,396,288,4],128,40,'#677767','boundary','阳台',0);
-  solid('balcony-west',[148,320,4,80],128,40,'#677767','boundary','阳台',0);
-  solid('balcony-east',[440,320,4,80],128,40,'#677767','boundary','阳台',0);
-  for(const [id,r] of ([['north',[-608,-544,1216,8]],['south',[-608,536,1216,8]],['west',[-608,-536,8,1072]],['east',[600,-536,8,1072]]] as [string,Rect][]))solid(`garden-fence-${id}`,r,0,64,'#718264','boundary','庭院',0);
-  for(const [id,r] of ([['north',[712,-104,240,8]],['south',[712,96,240,8]],['west',[712,-96,8,192]],['east',[944,-96,8,192]]] as [string,Rect][]))solid(`preparation-wall-${id}`,r,0,128,'#40564d','wall','猎人准备区');
-  solid('preparation-roof',layout.boundaries.preparation,128,8,'#40564d','boundary','猎人准备区',1,true);
+  solid('roof-ridge',[hx-eaves,hz+hd/2-(half-steps*tread),hw+eaves*2,(half-steps*tread)*2],256+steps*rise,6,'#7a3b2e','boundary','屋顶',1,true);
+  solid('balcony-front',[152,396,288,4],128,40,'#8a9a76','boundary','阳台',0);
+  solid('balcony-west',[148,320,4,80],128,40,'#8a9a76','boundary','阳台',0);
+  solid('balcony-east',[440,320,4,80],128,40,'#8a9a76','boundary','阳台',0);
+  for(const [id,r] of ([['north',[-608,-544,1216,8]],['south',[-608,536,1216,8]],['west',[-608,-536,8,1072]],['east',[600,-536,8,1072]]] as [string,Rect][]))solid(`garden-fence-${id}`,r,0,64,'#a37952','boundary','庭院',0);
+  for(const [id,r] of ([['north',[712,-104,240,8]],['south',[712,96,240,8]],['west',[712,-96,8,192]],['east',[944,-96,8,192]]] as [string,Rect][]))solid(`preparation-wall-${id}`,r,0,128,'#4a6a5e','wall','猎人准备区');
+  solid('preparation-roof',layout.boundaries.preparation,128,8,'#4a6a5e','boundary','猎人准备区',1,true);
   const [px,pz,pw,pd]=layout.boundaries.preparation;
   solid('preparation-eaves',[px-6,pz-6,pw+12,pd+12],136,4,'#354e48','boundary','猎人准备区',1,true);
   for(let step=0;step<6;step++){
-    solid(`preparation-roof-tile-${step}`,[px-6,pz-6+step*32,pw+12,32],140+step*4,4,step%2?'#466a5c':'#547563','boundary','猎人准备区',1,true);
-    if(step)for(const x of [px,px+pw-4])solid(`preparation-roof-gable-${x}-${step}`,[x,pz-6+step*32,4,32],140,step*4,'#40564d','boundary','猎人准备区',1,true);
+    solid(`preparation-roof-tile-${step}`,[px-6,pz-6+step*32,pw+12,32],140+step*4,4,step%2?'#4f7a68':'#5d8a73','boundary','猎人准备区',1,true);
+    if(step)for(const gx of [px,px+pw-4])solid(`preparation-roof-gable-${gx}-${step}`,[gx,pz-6+step*32,4,32],140,step*4,'#4a6a5e','boundary','猎人准备区',1,true);
   }
   solid('preparation-roof-edge',[px-6,pz+pd-14,pw+12,20],164,4,'#354e48','boundary','猎人准备区',1,true);
   for(const light of layout.lights){

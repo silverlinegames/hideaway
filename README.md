@@ -6,11 +6,11 @@
 
 [简体中文](README.zh-CN.md) · English
 
-Build a disguise with the voxel editor and play hide-and-seek with local bots in a two-story house and garden. Hiders can reshape their disguise during the chase; hunters use their eyes, sound, and weapons to find them.
+Build a disguise with the voxel editor and play hide-and-seek in a two-story house and garden — locally with bots, or online with friends in peer-to-peer rooms. Hiders can reshape their disguise during the chase; hunters use their eyes, sound, and weapons to find them.
 
 **▶ [Play online](https://homie-wu.github.io/hideaway/)** — no install; desktop Chrome / Edge. Models and settings are saved per site in browser storage.
 
-Built with Three.js and Rapier. Play free practice or local rounds with up to eight characters. Online multiplayer is not included.
+Built with Three.js and Rapier. Play free practice, local rounds with up to eight characters, or **online rooms**: create a room, share the five-letter code, and the host runs one authoritative simulation while guests stream compact intents back — weapon shots, whistles, voxel edits and phase changes all sync over WebRTC data channels via PeerJS. No dedicated server is needed (peer-to-peer; the free PeerJS cloud only performs signaling). The PeerJS client library itself loads on demand from a CDN the first time you open a room, so offline solo play stays fully self-hosted.
 
 Switch between English and Chinese in the main menu or pause screen. Your preference is saved in browser storage; the first visit follows your browser language.
 
@@ -29,6 +29,7 @@ Open the address printed in the terminal, usually `http://127.0.0.1:5173`. On Wi
 
 | Action | Key |
 | --- | --- |
+| Open the multiplayer room panel | Main menu → 多人房间 / Online rooms |
 | Move / sprint / jump | WASD / Shift / Space |
 | First-person / third-person view | V |
 | Open the voxel editor as a hider | Tab |
@@ -81,6 +82,7 @@ Vite uses relative asset paths so the same build works at a site root or reposit
 
 ```text
 src/                 Game, editor, voxel assets, and world
+  net/               PeerJS room protocol, host/guest sessions
   world/layout.json  Map layout data
 public/models/       Required hunter and weapon assets
 assets/characters/   Hunter asset source files

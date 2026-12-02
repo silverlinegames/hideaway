@@ -51,4 +51,20 @@ export const dictionary:Record<string,string> = {
  '移动':'Move','冲刺':'Sprint','蹲伏':'Crouch','跳跃':'Jump','视角':'Camera','右键瞄准':'RMB Aim','换弹':'Reload',
  '准备区自由射击':'Practice freely in the preparation room','武器架左键取枪':'LMB Take a rack weapon','爬墙':'Climb','蹬离':'Wall jump','建模':'Model','发声':'Whistle',
  '取用':'Take ','分':'pts','秒':'sec',
+ '多人房间':'Online rooms','创建或加入 · 与好友实时联机':'Create or join · Play with friends live'
+ ,'体素伪装':'Voxel disguises','复式小楼与花园':'Two floors and a garden','本地 Bot / 好友联机':'Bots or online friends'
+ ,'与好友联机':'Play with friends','昵称':'Nickname','创建房间':'Create room','加入房间':'Join room'
+ ,'生成 5 位房间码。房主开始回合，大家与 Bot 一起捉迷藏。':'Get a 5-letter code. The host starts rounds; everyone hides and hunts together.'
+ ,'输入好友的房间码，加入同一场游戏。':'Enter a friend\'s room code to join their game.'
+ ,'P2P 直连（PeerJS / WebRTC）· 无需专用服务器 · 桌面版 Chrome / Edge':'Peer-to-peer (PeerJS / WebRTC) · No dedicated server · Desktop Chrome / Edge'
+ ,'返回':'Back','你是房主':'You are the host','已加入房间':'Joined room','房间码':'Room code','复制房间码':'Copy room code','复制':'Copy'
+ ,'房间码已复制':'Room code copied','房主':'Host','玩家 ':'Player ','开始回合 · 准备 / 猎杀':'Start round · Prep / Hunt'
+ ,'规则使用你的「游戏设置」，剩余席位由 Bot 补齐；人数不足时会自动调整。':'Rules come from your Settings; bots fill the empty slots.'
+ ,'等待房主开始回合…':'Waiting for the host to start…','离开房间':'Leave room','离开房间并返回菜单':'Leave room and return to menu'
+ ,'正在创建房间…':'Creating room…','正在连接房间…':'Connecting…','房间不存在或已关闭':'Room not found or closed'
+ ,'房间码被占用，请重新创建':'Room code taken; create again','网络不可用，请检查连接':'Network unavailable'
+ ,'连接超时，请重试':'Connection timed out; try again','WebRTC 连接失败，请更换网络重试':'WebRTC failed; try another network'
+ ,'浏览器不支持 WebRTC':'This browser lacks WebRTC','连接出现错误':'Connection error','房间已关闭':'Room closed'
+ ,'与房主的连接已断开':'Lost connection to the host','离开了房间':' left the room','现在不能变身':'Cannot transform right now'
+ ,'房主请在房间面板中开始回合':'Host: start rounds from the room panel','请先离开房间再开始单人游戏':'Leave the room before starting solo play'
 };
