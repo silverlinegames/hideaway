@@ -8,6 +8,7 @@ const WORLD_SCALE = 1 / 48;
 
 /** Original, softly filtered synthesis. One hunter height is one acoustic metre. */
 export class SoundSystem {
+  netTap:(kind:SoundKind,position?:THREE.Vector3,weapon?:WeaponId,surface?:FootstepSurface)=>void=()=>{};
   private context: AudioContext | null = null;
   private master: GainNode | null = null;
   private limiter: DynamicsCompressorNode | null = null;
@@ -104,6 +105,7 @@ export class SoundSystem {
   }
 
   play(kind: SoundKind, position?: THREE.Vector3, weapon: WeaponId = 'pistol', surface: FootstepSurface = 'wood'): void {
+    this.netTap(kind, position, weapon, surface);
     const context = this.context;
     if (!context || !this.master || this.disposed || context.state !== 'running' || this.volume <= 0 || this.voices.size >= 48) return;
     if (kind === 'taunt') this.music?.duck(0.25, 1.1);
