@@ -2,6 +2,8 @@ import * as THREE from 'three';
 interface Particle{position:THREE.Vector3;velocity:THREE.Vector3;life:number;max:number;color:THREE.Color;size:number;}
 export class Effects {
  scene:THREE.Scene;mesh:THREE.InstancedMesh;particles:Particle[]=[];traces:{line:THREE.Line;life:number}[]=[];
+ /** True while any layer-2 particle or trace still needs the overlay render pass. */
+ get active(){return this.particles.length>0||this.traces.length>0}
  constructor(scene:THREE.Scene){this.scene=scene;this.mesh=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshBasicMaterial({color:0xffffff}),128);this.mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);this.mesh.layers.set(2);this.mesh.count=0;this.mesh.frustumCulled=false;scene.add(this.mesh)}
  burst(position:THREE.Vector3,color=0xefc77e,count=10){for(let i=0;i<count&&this.particles.length<128;i++)this.particles.push({position:position.clone(),velocity:new THREE.Vector3((Math.random()-.5)*30,Math.random()*35,(Math.random()-.5)*30),life:.35+Math.random()*.4,max:.75,color:new THREE.Color(color),size:1+Math.random()*2})}
  /** Hot metal fragments rebound from the face rather than floating upwards as dust. */
