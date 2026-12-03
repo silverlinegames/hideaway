@@ -8,9 +8,13 @@
 
 Build a disguise with the voxel editor and play hide-and-seek with local bots in a two-story house and garden. Hiders can reshape their disguise during the chase; hunters use their eyes, sound, and weapons to find them.
 
-**▶ [Play online](https://homie-wu.github.io/hideaway/)** — no install; desktop Chrome / Edge. Models and settings are saved per site in browser storage.
+**▶ [Play online](https://silverlinegames.github.io/hideaway/)** — no install; desktop Chrome / Edge. Models and settings are saved per site in browser storage.
 
-Built with Three.js and Rapier. Play free practice or local rounds with up to eight characters. Online multiplayer is not included.
+Built with Three.js, Rapier and PeerJS. Play free practice, local rounds with up to eight characters, or **online rooms** with friends.
+
+## Online rooms (PeerJS)
+
+Open **在线房间 / Online room** in the main menu. One player creates a room and shares the five-character code; up to eight players join with it. Connections are direct peer-to-peer WebRTC data channels brokered by PeerJS — the host player runs the session, assigns roles and settles hits, so no game server is needed. Hiders edit and sync their disguise live; hunters hear remote shots and whistles in 3D. If the host leaves, the room closes.
 
 Switch between English and Chinese in the main menu or pause screen. Your preference is saved in browser storage; the first visit follows your browser language.
 
@@ -39,6 +43,7 @@ Open the address printed in the terminal, usually `http://127.0.0.1:5173`. On Wi
 | Switch between knife and gun | 1 / 2, or mouse wheel |
 | Take a weapon in the preparation room | Aim at a weapon on the rack and left-click |
 | Pause / release the pointer | Esc |
+| Open online rooms | Main menu → 在线房间 / Online room |
 
 Hunters spend preparation time in a separate room, where they can change weapons and practice at the range. Scoring begins with the hunt. Hitting a scene object costs the hunter health. Each round ends by revealing hiding spots and scores. Settings let you adjust role preference, player count, timers, prop randomization, graphics, and audio.
 
@@ -53,7 +58,7 @@ The editor supports a 32×32×32 grid. Load, edit, and save scene props at their
 ## Build and check
 
 ```sh
-npm test                              # 408 tests passing
+npm test                              # 412 tests passing
 npm run build
 npm run preview
 ```
@@ -81,6 +86,7 @@ Vite uses relative asset paths so the same build works at a site root or reposit
 
 ```text
 src/                 Game, editor, voxel assets, and world
+  net.ts             PeerJS room multiplayer (host/relay topology)
   world/layout.json  Map layout data
 public/models/       Required hunter and weapon assets
 assets/characters/   Hunter asset source files
